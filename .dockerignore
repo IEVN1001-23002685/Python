@@ -1,0 +1,56 @@
+# Archivos de Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+*.egg
+dist/
+build/
+eggs/
+*.whl
+*.tar.gz
+
+# Archivos de Git
+.git/
+.gitignore
+.gitattributes
+
+# Archivos de IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Archivos de Docker
+Dockerfile*
+docker-compose*.yml
+.dockerignore
+
+# Archivos de_DOCUMENTACION
+*.md
+*.rst
+LICENSE
+
+# Archivos temporales
+*.tmp
+*.bak
+*.log
+
+# Directorios de entrenamiento (grandes)
+ASRG_HAAR/n/
+ASRG_HAAR/p/
+ASRG_HAAR/pos_samples.vec
+
+# Archivos de Windows
+captura.py
+video.py
+logIn/Filtro.py
+asistente_voz.py
+Asistente.py
+
+# Cache de Python
+logIn/__pycache__/

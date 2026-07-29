@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Haarcascade</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: sans-serif;
+        }
+
+        body {
+            background: #f5f7f7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .camara-card {
+            background: linear-gradient(to bottom, #0f1416, #0b0f11);
+            padding: 40px;
+            border-radius: 30px;
+            width: 350px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.45);
+        }
+
+        .camara-card h2 {
+            font-size: 28px;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(255,255,255,0.05);
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .camara-info {
+            margin-bottom: 20px;
+            color: #2fccfd;
+            font-size: 14px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #2fccfd;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="camara-card">
+
+    <h2>Activar Haarcascade</h2>
+
+
+    <button class="btn" onclick="activarDeteccion()">
+        Activar cámara
+    </button>
+
+    <a href="/login_facial" class="back-link">
+        Volver al inicio
+    </a>
+
+</div>
+
+<script>
+    function activarDeteccion() {
+        window.location.href = "activar_camara";
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,55 @@
+services:
+  flask-webapp:
+    build:
+      context: .
+      dockerfile: packages/flask-webapp/Dockerfile
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./logIn:/app/logIn
+    environment:
+      - FLASK_APP=app.py
+      - FLASK_ENV=development
+    # devices:
+    #   - /dev/video0:/dev/video0
+    networks:
+      - app-network
+
+  vision-estatica:
+    build:
+      context: .
+      dockerfile: packages/vision-estatica/Dockerfile
+    volumes:
+      - ./Imagenes:/app/Imagenes
+      - ./Haarcascade:/app/Haarcascade
+    environment:
+      - DISPLAY=${DISPLAY}
+    networks:
+      - app-network
+
+  vision-camara:
+    build:
+      context: .
+      dockerfile: packages/vision-camara/Dockerfile
+    volumes:
+      - ./Haarcascade:/app/Haarcascade
+      - /tmp/.X11-unix:/tmp/.X11-unix
+    environment:
+      - DISPLAY=${DISPLAY}
+    # devices:
+    #   - /dev/video0:/dev/video0
+    networks:
+      - app-network
+
+  entrenamiento:
+    build:
+      context: .
+      dockerfile: packages/entrenamiento/Dockerfile
+    volumes:
+      - ./ASRG_HAAR:/app/ASRG_HAAR
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
