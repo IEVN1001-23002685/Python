@@ -2,6 +2,7 @@ import speech_recognition as sr
 import subprocess as sub
 import pyautogui as auto
 import pyttsx3 as voz
+import os
 from datetime import datetime
 from time import sleep
 import urllib.parse
@@ -48,24 +49,28 @@ def interpretar(comando_de_audio):
 def abrir_youtube():
     nombre = voz.init()
     nombre.setProperty('rate', 150)
-    nombre.setProperty('voice', 'HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Speech\Voices\Tokens\TTS_MS_EN-US_ZIRA_11.0')
+    nombre.setProperty('voice', r'HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Speech\Voices\Tokens\TTS_MS_EN-US_ZIRA_11.0')
     nombre.say('Abriendo YouTube')
     nombre.runAndWait()
     sub.call('start chrome.exe https://www.youtube.com', shell=True)
 
 
 def abrir_sito():
+    usuario = os.environ.get("SITO_USUARIO")
+    contrasena = os.environ.get("SITO_PASSWORD")
+    if not usuario or not contrasena:
+        raise RuntimeError(
+            "Faltan las variables de entorno SITO_USUARIO y SITO_PASSWORD"
+        )
     nombre = voz.init()
     nombre.setProperty('rate', 150)
-    nombre.setProperty('voice', 'HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Speech\Voices\Tokens\TTS_MS_ES-MX_ZIRA_11.0')
+    nombre.setProperty('voice', r'HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Speech\Voices\Tokens\TTS_MS_ES-MX_ZIRA_11.0')
     nombre.say('Abriendo SITO')
     sub.call('start chrome.exe https://sito.utleon.edu.mx/', shell=True)
     sleep(20)
     auto.press("Tab")
-    usuario = "23002685"
     auto.write(usuario)
     auto.press("Tab")
-    contrasena = "7391258064"
     auto.write(contrasena)
     auto.press("Enter")
     nombre.runAndWait()
@@ -74,7 +79,7 @@ def abrir_sito():
 def hora():
     nombre = voz.init()
     nombre.setProperty('rate', 150)
-    nombre.setProperty('voice', 'HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Speech\Voices\Tokens\TTS_MS_ES-MX_ZIRA_11.0')
+    nombre.setProperty('voice', r'HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Speech\Voices\Tokens\TTS_MS_ES-MX_ZIRA_11.0')
     ahora = datetime.now()
     hora = ahora.strftime("%H:%M")
     nombre.say("Son las " + hora)
@@ -84,7 +89,7 @@ def hora():
 def subirVolumen():
     nombre = voz.init()
     nombre.setProperty('rate', 150)
-    nombre.setProperty('voice', 'HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Speech\Voices\Tokens\TTS_MS_ES-MX_ZIRA_11.0')
+    nombre.setProperty('voice', r'HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Speech\Voices\Tokens\TTS_MS_ES-MX_ZIRA_11.0')
     nombre.say('Subiendo volumen')
     nombre.runAndWait()
     auto.press("volumeup")
@@ -93,7 +98,7 @@ def subirVolumen():
 def bajarVolumen():
     nombre = voz.init()
     nombre.setProperty('rate', 150)
-    nombre.setProperty('voice', 'HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Speech\Voices\Tokens\TTS_MS_ES-MX_ZIRA_11.0')
+    nombre.setProperty('voice', r'HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Speech\Voices\Tokens\TTS_MS_ES-MX_ZIRA_11.0')
     nombre.say('Bajando volumen')
     nombre.runAndWait()
     auto.press("volumedown")
@@ -102,7 +107,7 @@ def bajarVolumen():
 def abrir_correo():
     nombre = voz.init()
     nombre.setProperty('rate', 150)
-    nombre.setProperty('voice', 'HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Speech\Voices\Tokens\TTS_MS_ES-MX_ZIRA_11.0')
+    nombre.setProperty('voice', r'HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Speech\Voices\Tokens\TTS_MS_ES-MX_ZIRA_11.0')
     nombre.say('Abriendo tu correo')
     sub.call('start chrome.exe https://mail.google.com/mail/u/0/', shell=True)
     sleep(15)
@@ -126,7 +131,7 @@ def abrir_correo():
 def contar_chiste():
     nombre = voz.init()
     nombre.setProperty('rate', 150)
-    nombre.setProperty('voice', 'HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Speech\Voices\Tokens\TTS_MS_ES-MX_ZIRA_11.0')
+    nombre.setProperty('voice', r'HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Speech\Voices\Tokens\TTS_MS_ES-MX_ZIRA_11.0')
     chiste = "Doctor, doctor, tengo miedo a las hojas sueltas. Tranquilo, vamos paso a paso."
     nombre.say("Te voy a contar un chiste" + chiste)
     nombre.runAndWait()
@@ -136,7 +141,7 @@ def busqueda():
     global comando
     nombre = voz.init()
     nombre.setProperty('rate', 150)
-    nombre.setProperty('voice', 'HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Speech\Voices\Tokens\TTS_MS_ES-MX_ZIRA_11.0')
+    nombre.setProperty('voice', r'HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Speech\Voices\Tokens\TTS_MS_ES-MX_ZIRA_11.0')
     palabras = comando.split(' ')
     posicion = palabras.index('Busca')
     texto = " ".join(palabras[posicion + 1:])
@@ -151,7 +156,7 @@ def busqueda():
 def reiniciar_computadora():
     nombre = voz.init()
     nombre.setProperty('rate', 150)
-    nombre.setProperty('voice', 'HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Speech\Voices\Tokens\TTS_MS_ES-MX_ZIRA_11.0')
+    nombre.setProperty('voice', r'HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Speech\Voices\Tokens\TTS_MS_ES-MX_ZIRA_11.0')
     nombre.say("Reiniciando tu lap")
     nombre.runAndWait()
     sub.call("shutdown /r /t 0", shell=True)
@@ -160,7 +165,7 @@ def reiniciar_computadora():
 def limpiar_temporales():
     nombre = voz.init()
     nombre.setProperty('rate', 150)
-    nombre.setProperty('voice', 'HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Speech\Voices\Tokens\TTS_MS_ES-MX_ZIRA_11.0')
+    nombre.setProperty('voice', r'HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Speech\Voices\Tokens\TTS_MS_ES-MX_ZIRA_11.0')
     nombre.say("Limpiando tu lap")
     nombre.runAndWait()
     sub.call("del /s /q C:\\Windows\\Temp\\*", shell=True)
@@ -171,7 +176,7 @@ def limpiar_temporales():
 def vaciar_papelera():
     nombre = voz.init()
     nombre.setProperty('rate', 150)
-    nombre.setProperty('voice', 'HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Speech\Voices\Tokens\TTS_MS_ES-MX_ZIRA_11.0')
+    nombre.setProperty('voice', r'HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Speech\Voices\Tokens\TTS_MS_ES-MX_ZIRA_11.0')
     nombre.say("Vaciando la papelera")
     nombre.runAndWait()
     sub.call("powershell -Command Clear-RecycleBin -Force", shell=True)

@@ -1,8 +1,15 @@
 import cv2
 from matplotlib import pyplot
+from pathlib import Path
 
-gato = cv2.CascadeClassifier('mycatdetector2.xml')
-imagen = cv2.imread('cats.bmp')
+BASE = Path(__file__).resolve().parent
+IMAGENES = BASE / "Imagenes"
+CASCADAS = BASE / "Haarcascade"
+
+gato = cv2.CascadeClassifier(str(CASCADAS / 'mycatdetector2.xml'))
+imagen = cv2.imread(str(IMAGENES / 'cats.bmp'))
+if imagen is None:
+    raise SystemExit(f"No se pudo leer la imagen: {IMAGENES / 'cats.bmp'}")
 gris = cv2.cvtColor(imagen, cv2.COLOR_BGR2GRAY)
 caraGato = gato.detectMultiScale(gris, 1.42, 3, 75)
 for (x,y,w,h) in caraGato:

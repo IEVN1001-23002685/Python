@@ -1,4 +1,5 @@
 venv/
+.venv/
 __pycache__/
 *.pyc
 *.pyo
@@ -10,3 +11,5 @@ build/
 *.log
 .vscode/
 .idea
+logIn/capturas/
+ASRG_HAAR/pos_samples.vec

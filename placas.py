@@ -1,8 +1,14 @@
 import cv2
+from pathlib import Path
+
+BASE = Path(__file__).resolve().parent
+IMAGENES = BASE / "Imagenes"
 
 placas = cv2.CascadeClassifier(cv2.data.haarcascades + 'haarcascade_russian_plate_number.xml')
 
-img = cv2.imread('placas.jpg')
+img = cv2.imread(str(IMAGENES / 'placas.jpg'))
+if img is None:
+    raise SystemExit(f"No se pudo leer la imagen: {IMAGENES / 'placas.jpg'}")
 convertir_gris = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
 
 placas_autos = placas.detectMultiScale(convertir_gris, 1.2, 5)

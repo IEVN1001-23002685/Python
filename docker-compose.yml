@@ -4,12 +4,14 @@ services:
       context: .
       dockerfile: packages/flask-webapp/Dockerfile
     ports:
-      - "5000:5000"
+      - "127.0.0.1:5000:5000"
     volumes:
       - ./logIn:/app/logIn
     environment:
       - FLASK_APP=app.py
-      - FLASK_ENV=development
+      - FLASK_HOST=0.0.0.0
+      - FLASK_DEBUG=0
+      - FLASK_ENV=production
     # devices:
     #   - /dev/video0:/dev/video0
     networks:

@@ -1,11 +1,17 @@
 import cv2
 from matplotlib import pyplot as plt
+from pathlib import Path
+
+BASE = Path(__file__).resolve().parent
+IMAGENES = BASE / "Imagenes"
 
 cara_cascade = cv2.CascadeClassifier(cv2.data.haarcascades + 'haarcascade_frontalface_default.xml')
 ojo_cascade = cv2.CascadeClassifier(cv2.data.haarcascades + 'haarcascade_eye.xml')
 sonrisa_cascade = cv2.CascadeClassifier(cv2.data.haarcascades + 'haarcascade_smile.xml')
 
-img = cv2.imread('referencia_sonrisa.jpg')
+img = cv2.imread(str(IMAGENES / 'referencia_sonrisa.jpg'))
+if img is None:
+    raise SystemExit(f"No se pudo leer la imagen: {IMAGENES / 'referencia_sonrisa.jpg'}")
 convertir_gris = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
 caras = cara_cascade.detectMultiScale(convertir_gris, 1.4, 5)
 ojos = ojo_cascade.detectMultiScale(convertir_gris, 1.24, 5)
